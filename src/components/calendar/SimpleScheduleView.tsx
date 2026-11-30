@@ -923,8 +923,8 @@ export default function SimpleScheduleView({
     <div className="flex flex-col h-full min-w-0 w-full">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-4 py-3 flex-shrink-0">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="flex-1 flex items-center gap-4 min-w-0">
             {onBack && (
               <button
                 onClick={onBack}
@@ -934,13 +934,13 @@ export default function SimpleScheduleView({
                 <ArrowLeft size={20} className="text-gray-600" />
               </button>
             )}
-            <div className="flex flex-col min-w-0">
-              <span className="hidden sm:inline-flex self-start text-[10px] font-medium text-white bg-gray-900 px-2 py-0.5 rounded-full items-center gap-1 flex-shrink-0">
+            <div className="flex flex-col items-center min-w-0">
+              <span className="hidden sm:inline-flex text-[10px] font-medium text-white bg-gray-900 px-2 py-0.5 rounded-full items-center gap-1 flex-shrink-0">
                 <ShieldCheck size={10} />
                 {roleLabel[role]}
               </span>
               <h1 className="text-lg font-semibold text-gray-800 truncate leading-snug">{scheduleName}</h1>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-center gap-1.5">
                 {readOnly ? (
                   <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>Read-only</span>
                 ) : saveState === 'error' ? (
@@ -952,14 +952,21 @@ export default function SimpleScheduleView({
                     {saveState === 'saving' ? 'Saving…' : 'Saved'}
                   </span>
                 )}
-                <button
-                  onClick={() => setIsMembersModalOpen(true)}
-                  className="p-1 hover:bg-gray-100 rounded-lg text-gray-600"
-                  title="Members and invites"
-                >
-                  <Users size={14} />
-                </button>
               </div>
+            </div>
+            <div className="flex flex-col items-center gap-0.5">
+              <div className="flex items-center justify-center gap-1.5">
+                <span className="h-px w-4 bg-gray-300" />
+                <span className="text-[10px] leading-none font-semibold text-gray-500 tracking-wider">MEMBERS</span>
+                <span className="h-px w-4 bg-gray-300" />
+              </div>
+              <button
+                onClick={() => setIsMembersModalOpen(true)}
+                className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-600"
+                title="Members and invites"
+              >
+                <Users size={16} />
+              </button>
             </div>
             <div className="flex items-center gap-2 ml-4">
               <button
@@ -985,14 +992,6 @@ export default function SimpleScheduleView({
                 {format(currentDate, 'MMM yyyy')}
               </span>
             </div>
-          </div>
-
-          {scheduleLogoUrl && (
-            <div className="flex-1 min-w-0 flex items-center justify-center px-4">
-              <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[72px] max-w-full object-contain" />
-            </div>
-          )}
-          <div className="flex items-center gap-2 flex-shrink-0">
             <div className="flex flex-col items-center gap-0.5">
               <div className="flex items-center justify-center gap-1.5">
                 <span className="h-px w-4 bg-gray-300" />
@@ -1025,6 +1024,14 @@ export default function SimpleScheduleView({
                 </button>
               </div>
             </div>
+          </div>
+
+          {scheduleLogoUrl && (
+            <div className="flex-shrink-0 flex items-center justify-center px-4">
+              <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[72px] max-w-[240px] object-contain" />
+            </div>
+          )}
+          <div className="flex-1 flex items-center gap-2 justify-end min-w-0">
             <div className="flex flex-col items-center gap-0.5">
               <div className="flex items-center justify-center gap-1.5">
                 <span className="h-px w-4 bg-gray-300" />

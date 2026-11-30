@@ -1023,7 +1023,7 @@ export default function SimpleScheduleView({
 
           {scheduleLogoUrl && (
             <div className="flex-shrink-0 flex items-center justify-center px-4">
-              <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[72px] max-w-[clamp(80px,16vw,240px)] w-auto object-contain" />
+              <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[clamp(40px,6vw,72px)] max-w-[clamp(80px,16vw,240px)] w-auto object-contain" />
             </div>
           )}
           <div className="flex-1 flex items-center gap-2 justify-end min-w-0">

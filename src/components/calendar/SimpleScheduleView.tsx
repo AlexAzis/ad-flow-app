@@ -1001,14 +1001,14 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.1) * 10) / 10))}
                   disabled={zoom <= 0.5}
-                  className="h-9 px-2 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="h-9 px-1.5 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
                   title="Zoom out"
                 >
                   <Minus size={16} />
                 </button>
                 <button
                   onClick={() => setZoom(1)}
-                  className={`px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center hidden ${sidebarCollapsed ? 'min-[950px]:block' : 'min-[1130px]:block'}`}
+                  className={`px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-12 text-center hidden ${sidebarCollapsed ? 'min-[950px]:block' : 'min-[1130px]:block'}`}
                   title="Reset zoom"
                 >
                   {Math.round(zoom * 100)}%
@@ -1016,7 +1016,7 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setZoom(z => Math.min(1.5, Math.round((z + 0.1) * 10) / 10))}
                   disabled={zoom >= 1.5}
-                  className="h-9 px-2 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="h-9 px-1.5 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
                   title="Zoom in"
                 >
                   <Plus size={16} />
@@ -1031,8 +1031,8 @@ export default function SimpleScheduleView({
                 src={scheduleLogoUrl}
                 alt={scheduleName}
                 className={`max-h-[clamp(40px,6vw,72px)] w-auto object-contain ${sidebarCollapsed
-                  ? 'max-w-[min(240px,calc(100vw-965px))]'
-                  : 'max-w-[min(240px,calc(100vw-1150px))]'}`}
+                  ? 'max-w-[min(240px,calc(100vw-935px))]'
+                  : 'max-w-[min(240px,calc(100vw-1100px))]'}`}
               />
             </div>
           )}

@@ -288,9 +288,9 @@ export default function SchedulesDashboard({ userId, email, onOpenSchedule, onSi
                           e.stopPropagation();
                           setMenuScheduleId(prev => (prev === schedule.id ? null : schedule.id));
                         }}
-                        className="text-gray-400 hover:text-gray-600"
+                        className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
                       >
-                        <MoreVertical size={16} />
+                        <MoreVertical size={20} />
                       </button>
                       {menuScheduleId === schedule.id && (
                         <>

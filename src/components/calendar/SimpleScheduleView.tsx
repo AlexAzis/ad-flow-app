@@ -941,13 +941,13 @@ export default function SimpleScheduleView({
                 {roleLabel[role]}
               </span>
               {readOnly ? (
-                <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">Read-only</span>
+                <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>Read-only</span>
               ) : saveState === 'error' ? (
-                <button onClick={saveNow} className="hidden sm:inline text-xs text-red-600 underline whitespace-nowrap">
+                <button onClick={saveNow} className={`hidden text-xs text-red-600 underline whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
                   Couldn’t save. Retry
                 </button>
               ) : (
-                <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">
+                <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
                   {saveState === 'saving' ? 'Saving…' : 'Saved'}
                 </span>
               )}
@@ -959,7 +959,7 @@ export default function SimpleScheduleView({
                 <Users size={16} />
               </button>
             </div>
-            <div className="flex items-center gap-2 ml-8">
+            <div className="flex items-center gap-2 ml-4">
               <button
                 onClick={() => navigateDate('prev')}
                 disabled={!canNavigatePrev}
@@ -979,7 +979,7 @@ export default function SimpleScheduleView({
               >
                 <ChevronRight size={20} className="text-gray-600" />
               </button>
-              <span className="ml-1 text-sm font-medium text-gray-700 whitespace-nowrap tabular-nums">
+              <span className={`ml-1 hidden text-sm font-medium text-gray-700 whitespace-nowrap tabular-nums ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
                 {format(currentDate, 'MMM yyyy')}
               </span>
             </div>
@@ -990,9 +990,6 @@ export default function SimpleScheduleView({
               <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[72px] max-w-full object-contain" />
             </div>
           )}
-          {/* Below the breakpoint that fits everything on one line, the
-              controls drop to a second row, right-aligned */}
-          <div className={`flex justify-end w-full ${sidebarCollapsed ? 'min-[1280px]:contents' : 'min-[1480px]:contents'}`}>
           <div className="flex items-center gap-2 flex-shrink-0">
             <div className="flex flex-col items-center gap-0.5">
               <div className="flex items-center justify-center gap-1.5">
@@ -1091,7 +1088,6 @@ export default function SimpleScheduleView({
               ))}
             </div>
             </div>
-          </div>
           </div>
         </div>
       </div>

@@ -997,7 +997,7 @@ export default function SimpleScheduleView({
                 <span className="text-[10px] leading-none font-semibold text-gray-500 tracking-wider">ZOOM</span>
                 <span className="h-px w-4 bg-gray-300" />
               </div>
-              <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+              <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden divide-x divide-gray-300">
                 <button
                   onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.1) * 10) / 10))}
                   disabled={zoom <= 0.5}
@@ -1008,7 +1008,7 @@ export default function SimpleScheduleView({
                 </button>
                 <button
                   onClick={() => setZoom(1)}
-                  className="px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center border-x border-gray-300"
+                  className={`px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center hidden ${sidebarCollapsed ? 'min-[1000px]:block' : 'min-[1180px]:block'}`}
                   title="Reset zoom"
                 >
                   {Math.round(zoom * 100)}%
@@ -1047,10 +1047,13 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setIsExportMenuOpen(open => !open)}
                   disabled={isExporting}
-                  className="px-4 h-9 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 disabled:opacity-60"
+                  className={`px-2.5 h-9 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 disabled:opacity-60 ${sidebarCollapsed ? 'min-[1000px]:px-4' : 'min-[1180px]:px-4'}`}
+                  title="Export PDF / JPEG"
                 >
                   <Download size={16} />
-                  <span>{isExporting ? 'Exporting…' : 'PDF / JPEG'}</span>
+                  <span className={`hidden ${sidebarCollapsed ? 'min-[1000px]:inline' : 'min-[1180px]:inline'}`}>
+                    {isExporting ? 'Exporting…' : 'PDF / JPEG'}
+                  </span>
                 </button>
               {isExportMenuOpen && (
                 <>

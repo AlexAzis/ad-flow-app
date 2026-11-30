@@ -954,43 +954,38 @@ export default function SimpleScheduleView({
                 )}
               </div>
             </div>
-            <div className="flex flex-col items-center gap-0.5">
-              <div className="flex items-center justify-center gap-1.5">
-                <span className="h-px w-4 bg-gray-300" />
-                <span className="text-[10px] leading-none font-semibold text-gray-500 tracking-wider">MEMBERS</span>
-                <span className="h-px w-4 bg-gray-300" />
-              </div>
-              <button
-                onClick={() => setIsMembersModalOpen(true)}
-                className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-600"
-                title="Members and invites"
-              >
-                <Users size={16} />
-              </button>
-            </div>
-            <div className="flex items-center gap-2 ml-4">
-              <button
-                onClick={() => navigateDate('prev')}
-                disabled={!canNavigatePrev}
-                className="p-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg disabled:opacity-40 disabled:hover:bg-transparent"
-              >
-                <ChevronLeft size={20} className="text-gray-600" />
-              </button>
-              <button
-                onClick={() => setCurrentDate(new Date())}
-                className="px-3 py-1.5 text-sm text-gray-600 border border-gray-300 hover:bg-gray-100 rounded-lg font-medium"
-              >
-                Today
-              </button>
-              <button
-                onClick={() => navigateDate('next')}
-                className="p-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg"
-              >
-                <ChevronRight size={20} className="text-gray-600" />
-              </button>
-              <span className={`ml-1 hidden text-sm font-medium text-gray-700 whitespace-nowrap tabular-nums ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
+            <button
+              onClick={() => setIsMembersModalOpen(true)}
+              className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-600"
+              title="Members and invites"
+            >
+              <Users size={16} />
+            </button>
+            <div className="flex flex-col items-center gap-1 ml-4">
+              <span className={`hidden text-sm font-medium text-gray-700 whitespace-nowrap tabular-nums ${sidebarCollapsed ? 'xl:block' : 'min-[1400px]:block'}`}>
                 {format(currentDate, 'MMM yyyy')}
               </span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => navigateDate('prev')}
+                  disabled={!canNavigatePrev}
+                  className="p-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg disabled:opacity-40 disabled:hover:bg-transparent"
+                >
+                  <ChevronLeft size={20} className="text-gray-600" />
+                </button>
+                <button
+                  onClick={() => setCurrentDate(new Date())}
+                  className="px-3 py-1.5 text-sm text-gray-600 border border-gray-300 hover:bg-gray-100 rounded-lg font-medium"
+                >
+                  Today
+                </button>
+                <button
+                  onClick={() => navigateDate('next')}
+                  className="p-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg"
+                >
+                  <ChevronRight size={20} className="text-gray-600" />
+                </button>
+              </div>
             </div>
             <div className="flex flex-col items-center gap-0.5">
               <div className="flex items-center justify-center gap-1.5">
@@ -1028,7 +1023,7 @@ export default function SimpleScheduleView({
 
           {scheduleLogoUrl && (
             <div className="flex-shrink-0 flex items-center justify-center px-4">
-              <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[72px] max-w-[240px] object-contain" />
+              <img src={scheduleLogoUrl} alt={scheduleName} className="max-h-[72px] max-w-[clamp(80px,16vw,240px)] w-auto object-contain" />
             </div>
           )}
           <div className="flex-1 flex items-center gap-2 justify-end min-w-0">

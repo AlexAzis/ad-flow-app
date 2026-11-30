@@ -214,7 +214,7 @@ export default function ScheduleSettingsModal({
                 value={name}
                 onChange={e => setName(e.target.value)}
                 disabled={!canEdit}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 disabled:bg-gray-50 disabled:text-gray-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:bg-gray-50 disabled:text-gray-500"
               />
             </div>
             <div>
@@ -228,7 +228,7 @@ export default function ScheduleSettingsModal({
                 onChange={e => setDescription(e.target.value)}
                 disabled={!canEdit}
                 placeholder="No description"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 disabled:bg-gray-50 disabled:text-gray-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:bg-gray-50 disabled:text-gray-500"
               />
             </div>
             {!canEdit && (
@@ -287,7 +287,7 @@ export default function ScheduleSettingsModal({
             <button
               onClick={handleSave}
               disabled={isBusy || isDeleting || !name.trim()}
-              className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 text-sm font-medium disabled:opacity-50"
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium disabled:opacity-50"
             >
               {isBusy ? 'Saving…' : 'Save changes'}
             </button>

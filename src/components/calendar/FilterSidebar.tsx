@@ -93,17 +93,17 @@ export default function FilterSidebar({
   const Toggle = ({ on, onClick, label, icon }: { on: boolean; onClick: () => void; label: string; icon: React.ReactNode }) => (
     <button
       onClick={onClick}
-      className="w-full flex items-center justify-between px-3 py-2 bg-gray-100 rounded-lg mb-1.5 hover:bg-gray-200 transition-colors"
+      className="w-full flex items-center justify-between px-2.5 py-1 bg-gray-100 rounded-lg mb-1 hover:bg-gray-200 transition-colors"
     >
-      <span className="text-sm text-gray-700 flex items-center gap-2">
+      <span className="text-xs text-gray-700 flex items-center gap-2">
         {icon}
         {label}
       </span>
       <span
-        className={`rounded-full relative transition-colors inline-flex items-center ${on ? 'bg-gray-800 justify-end' : 'bg-gray-400 justify-start'}`}
-        style={{ height: 20, width: 36, padding: 2 }}
+        className={`rounded-full relative transition-colors inline-flex items-center ${on ? 'bg-blue-600 justify-end' : 'bg-gray-400 justify-start'}`}
+        style={{ height: 16, width: 30, padding: 2 }}
       >
-        <span className="bg-white rounded-full shadow-sm" style={{ width: 16, height: 16 }} />
+        <span className="bg-white rounded-full shadow-sm" style={{ width: 12, height: 12 }} />
       </span>
     </button>
   );
@@ -277,7 +277,7 @@ export default function FilterSidebar({
           {onNewCampaign && (
             <button
               onClick={onNewCampaign}
-              className="w-full px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 flex items-center justify-center gap-2 text-sm font-medium"
+              className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2 text-sm font-medium"
             >
               <Plus size={16} />
               <span>New Campaign</span>

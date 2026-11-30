@@ -75,13 +75,13 @@ export default function InviteUserModal({ isOpen, onClose }: InviteUserModalProp
                 onKeyDown={e => e.key === 'Enter' && handleInvite()}
                 placeholder="their@email.com"
                 autoFocus
-                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
             <button
               onClick={handleInvite}
               disabled={isBusy || !email.trim()}
-              className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 flex items-center gap-2 text-sm font-medium disabled:opacity-50"
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium disabled:opacity-50"
             >
               <UserPlus size={16} />
               <span>{isBusy ? 'Sending…' : 'Invite'}</span>

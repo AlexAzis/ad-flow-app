@@ -230,7 +230,7 @@ export default function ArchivedCampaignsModal({
                   </button>
                   <button
                     onClick={openReinstate}
-                    className="px-3 py-1.5 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-gray-800 flex items-center gap-2"
+                    className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 flex items-center gap-2"
                   >
                     <RotateCcw size={14} />
                     Reinstate
@@ -280,7 +280,7 @@ export default function ArchivedCampaignsModal({
                   type="text"
                   value={reName}
                   onChange={e => setReName(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
               <div>
@@ -303,7 +303,7 @@ export default function ArchivedCampaignsModal({
                   type="date"
                   value={reStart}
                   onChange={e => setReStart(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 <p className="text-xs text-gray-500 mt-1">The earliest archived block will move to this day.</p>
               </div>
@@ -320,7 +320,7 @@ export default function ArchivedCampaignsModal({
                 type="button"
                 onClick={handleReinstate}
                 disabled={isSaving || !reName.trim() || !reColor || !reStart}
-                className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 font-medium disabled:opacity-50"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium disabled:opacity-50"
               >
                 {isSaving ? 'Reinstating…' : 'Reinstate'}
               </button>

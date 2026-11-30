@@ -113,7 +113,7 @@ export default function SchedulesDashboard({ userId, email, onOpenSchedule, onSi
 
         {/* New master schedule button */}
         <div className="p-4">
-          <button onClick={handleNewSchedule} className="w-full px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 flex items-center justify-center gap-2 text-sm font-medium">
+          <button onClick={handleNewSchedule} className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2 text-sm font-medium">
             <Plus size={16} />
             <span>New master schedule</span>
           </button>
@@ -181,7 +181,7 @@ export default function SchedulesDashboard({ userId, email, onOpenSchedule, onSi
                 <span>Invite User</span>
               </button>
             )}
-            <button onClick={handleNewSchedule} className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 flex items-center gap-2 text-sm font-medium">
+            <button onClick={handleNewSchedule} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium">
               <Plus size={16} />
               <span>Create New Master Schedule</span>
             </button>
@@ -238,7 +238,7 @@ export default function SchedulesDashboard({ userId, email, onOpenSchedule, onSi
                 <p className="mt-1 text-sm text-gray-500">Create a master schedule to start planning campaigns and blocks.</p>
                 <button
                   onClick={handleNewSchedule}
-                  className="mt-4 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 text-sm font-medium inline-flex items-center gap-2"
+                  className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium inline-flex items-center gap-2"
                 >
                   <Plus size={15} />
                   New master schedule

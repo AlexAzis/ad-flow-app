@@ -88,7 +88,7 @@ export default function NewScheduleModal({ isOpen, onClose, onCreated }: NewSche
               onKeyDown={e => e.key === 'Enter' && handleCreate()}
               placeholder="e.g. Q1 TV Products"
               autoFocus
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </div>
 
@@ -144,7 +144,7 @@ export default function NewScheduleModal({ isOpen, onClose, onCreated }: NewSche
           <button
             onClick={handleCreate}
             disabled={isBusy || !name.trim()}
-            className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 text-sm font-medium disabled:opacity-50"
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium disabled:opacity-50"
           >
             {isBusy ? 'Creating…' : 'Create master schedule'}
           </button>

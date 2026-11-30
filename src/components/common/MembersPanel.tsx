@@ -200,7 +200,7 @@ export default function MembersPanel({ scheduleId, role, currentUser }: MembersP
                 onChange={e => setInviteEmail(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleInvite()}
                 placeholder="Invite by email…"
-                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
+                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
             <select
@@ -214,7 +214,7 @@ export default function MembersPanel({ scheduleId, role, currentUser }: MembersP
             <button
               onClick={handleInvite}
               disabled={isBusy || !inviteEmail.trim()}
-              className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 flex items-center gap-2 text-sm font-medium disabled:opacity-50"
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium disabled:opacity-50"
             >
               <UserPlus size={16} />
               <span>Invite</span>

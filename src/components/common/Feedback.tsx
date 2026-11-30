@@ -135,7 +135,7 @@ export default function FeedbackHost() {
                 autoFocus
                 onClick={() => settleConfirm(true)}
                 className={`px-4 py-2 text-sm text-white rounded-lg font-medium ${
-                  request.danger ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-900 hover:bg-gray-800'
+                  request.danger ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'
                 }`}
               >
                 {request.confirmLabel}

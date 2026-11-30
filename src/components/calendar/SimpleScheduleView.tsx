@@ -934,30 +934,32 @@ export default function SimpleScheduleView({
                 <ArrowLeft size={20} className="text-gray-600" />
               </button>
             )}
-            <div className="flex items-center gap-3 min-w-0">
-              <h1 className="text-xl font-semibold text-gray-800 truncate">{scheduleName}</h1>
-              <span className="hidden sm:flex text-xs font-medium text-white bg-gray-900 px-2.5 py-1 rounded-full items-center gap-1 flex-shrink-0">
-                <ShieldCheck size={11} />
+            <div className="flex flex-col min-w-0">
+              <span className="hidden sm:inline-flex self-start text-[10px] font-medium text-white bg-gray-900 px-2 py-0.5 rounded-full items-center gap-1 flex-shrink-0">
+                <ShieldCheck size={10} />
                 {roleLabel[role]}
               </span>
-              {readOnly ? (
-                <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>Read-only</span>
-              ) : saveState === 'error' ? (
-                <button onClick={saveNow} className={`hidden text-xs text-red-600 underline whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
-                  Couldn’t save. Retry
+              <h1 className="text-lg font-semibold text-gray-800 truncate leading-snug">{scheduleName}</h1>
+              <div className="flex items-center gap-1.5">
+                {readOnly ? (
+                  <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>Read-only</span>
+                ) : saveState === 'error' ? (
+                  <button onClick={saveNow} className={`hidden text-xs text-red-600 underline whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
+                    Couldn’t save. Retry
+                  </button>
+                ) : (
+                  <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
+                    {saveState === 'saving' ? 'Saving…' : 'Saved'}
+                  </span>
+                )}
+                <button
+                  onClick={() => setIsMembersModalOpen(true)}
+                  className="p-1 hover:bg-gray-100 rounded-lg text-gray-600"
+                  title="Members and invites"
+                >
+                  <Users size={14} />
                 </button>
-              ) : (
-                <span className={`hidden text-xs text-gray-400 whitespace-nowrap ${sidebarCollapsed ? 'xl:inline' : 'min-[1400px]:inline'}`}>
-                  {saveState === 'saving' ? 'Saving…' : 'Saved'}
-                </span>
-              )}
-              <button
-                onClick={() => setIsMembersModalOpen(true)}
-                className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-600"
-                title="Members and invites"
-              >
-                <Users size={16} />
-              </button>
+              </div>
             </div>
             <div className="flex items-center gap-2 ml-4">
               <button
@@ -1148,7 +1150,7 @@ export default function SimpleScheduleView({
                 {emptyState.action && (
                   <button
                     onClick={emptyState.action.onClick}
-                    className="mt-3 px-3 py-1.5 bg-gray-900 text-white rounded-lg hover:bg-gray-800 text-sm font-medium"
+                    className="mt-3 px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium"
                   >
                     {emptyState.action.label}
                   </button>

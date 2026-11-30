@@ -67,7 +67,7 @@ export default function UpdatePasswordPage({ onDone, firstTime }: UpdatePassword
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
             required
           />
         </div>
@@ -79,7 +79,7 @@ export default function UpdatePasswordPage({ onDone, firstTime }: UpdatePassword
             autoComplete="new-password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
             required
           />
         </div>
@@ -87,7 +87,7 @@ export default function UpdatePasswordPage({ onDone, firstTime }: UpdatePassword
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 text-sm font-medium disabled:opacity-60"
+          className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium disabled:opacity-60"
         >
           {isSubmitting ? 'Saving…' : 'Save password'}
         </button>

@@ -934,7 +934,7 @@ export default function SimpleScheduleView({
                 <ArrowLeft size={20} className="text-gray-600" />
               </button>
             )}
-            <div className="flex flex-col items-center min-w-0 max-w-[180px]">
+            <div className="flex flex-col items-center min-w-0 max-w-[150px]">
               <span className="hidden sm:inline-flex text-[10px] font-medium text-white bg-gray-900 px-2 py-0.5 rounded-full items-center gap-1 flex-shrink-0">
                 <ShieldCheck size={10} />
                 {roleLabel[role]}
@@ -1027,8 +1027,8 @@ export default function SimpleScheduleView({
                 src={scheduleLogoUrl}
                 alt={scheduleName}
                 className={`max-h-[clamp(40px,6vw,72px)] w-auto object-contain ${sidebarCollapsed
-                  ? 'max-w-[min(240px,calc(100vw-1060px))] xl:max-w-[min(240px,calc(100vw-1160px))]'
-                  : 'max-w-[min(240px,calc(100vw-1250px))] min-[1400px]:max-w-[min(240px,calc(100vw-1330px))]'}`}
+                  ? 'max-w-[min(240px,calc(100vw-1000px))] xl:max-w-[min(240px,calc(100vw-1090px))]'
+                  : 'max-w-[min(240px,calc(100vw-1180px))] min-[1400px]:max-w-[min(240px,calc(100vw-1270px))]'}`}
               />
             </div>
           )}

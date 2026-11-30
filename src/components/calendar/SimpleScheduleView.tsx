@@ -973,19 +973,19 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => navigateDate('prev')}
                   disabled={!canNavigatePrev}
-                  className="p-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="h-9 px-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg disabled:opacity-40 disabled:hover:bg-transparent flex items-center justify-center"
                 >
                   <ChevronLeft size={20} className="text-gray-600" />
                 </button>
                 <button
                   onClick={() => setCurrentDate(new Date())}
-                  className="px-3 py-1.5 text-sm text-gray-600 border border-gray-300 hover:bg-gray-100 rounded-lg font-medium"
+                  className="px-3 h-9 text-sm text-gray-600 border border-gray-300 hover:bg-gray-100 rounded-lg font-medium flex items-center"
                 >
                   Today
                 </button>
                 <button
                   onClick={() => navigateDate('next')}
-                  className="p-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg"
+                  className="h-9 px-1.5 border border-gray-300 hover:bg-gray-100 rounded-lg flex items-center justify-center"
                 >
                   <ChevronRight size={20} className="text-gray-600" />
                 </button>
@@ -1001,14 +1001,14 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.1) * 10) / 10))}
                   disabled={zoom <= 0.5}
-                  className="p-2 text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="h-9 px-2 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
                   title="Zoom out"
                 >
                   <Minus size={16} />
                 </button>
                 <button
                   onClick={() => setZoom(1)}
-                  className="px-2 py-2 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center border-x border-gray-300"
+                  className="px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center border-x border-gray-300"
                   title="Reset zoom"
                 >
                   {Math.round(zoom * 100)}%
@@ -1016,7 +1016,7 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setZoom(z => Math.min(1.5, Math.round((z + 0.1) * 10) / 10))}
                   disabled={zoom >= 1.5}
-                  className="p-2 text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="h-9 px-2 flex items-center justify-center text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
                   title="Zoom in"
                 >
                   <Plus size={16} />
@@ -1047,7 +1047,7 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setIsExportMenuOpen(open => !open)}
                   disabled={isExporting}
-                  className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 disabled:opacity-60"
+                  className="px-4 h-9 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 disabled:opacity-60"
                 >
                   <Download size={16} />
                   <span>{isExporting ? 'Exporting…' : 'PDF / JPEG'}</span>

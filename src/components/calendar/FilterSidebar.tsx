@@ -93,17 +93,17 @@ export default function FilterSidebar({
   const Toggle = ({ on, onClick, label, icon }: { on: boolean; onClick: () => void; label: string; icon: React.ReactNode }) => (
     <button
       onClick={onClick}
-      className="w-full flex items-center justify-between px-2.5 py-1 bg-gray-100 rounded-lg mb-1 hover:bg-gray-200 transition-colors"
+      className="w-full flex items-center justify-between px-2.5 py-1.5 bg-gray-100 rounded-lg mb-1 hover:bg-gray-200 transition-colors"
     >
-      <span className="text-xs text-gray-700 flex items-center gap-2">
+      <span className="text-[13px] text-gray-700 flex items-center gap-2">
         {icon}
         {label}
       </span>
       <span
         className={`rounded-full relative transition-colors inline-flex items-center ${on ? 'bg-blue-600 justify-end' : 'bg-gray-400 justify-start'}`}
-        style={{ height: 16, width: 30, padding: 2 }}
+        style={{ height: 18, width: 33, padding: 2 }}
       >
-        <span className="bg-white rounded-full shadow-sm" style={{ width: 12, height: 12 }} />
+        <span className="bg-white rounded-full shadow-sm" style={{ width: 14, height: 14 }} />
       </span>
     </button>
   );

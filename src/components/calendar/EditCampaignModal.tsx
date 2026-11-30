@@ -351,7 +351,7 @@ export default function EditCampaignModal({
               type="button"
               onClick={handleDelete}
               disabled={isLocked}
-              className="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-red-600"
+              className="px-3 py-2 border border-red-600 bg-white text-red-600 rounded-lg hover:bg-red-50 font-medium whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
             >
               Delete Campaign
             </button>
@@ -385,7 +385,7 @@ export default function EditCampaignModal({
               <button
                 type="button"
                 onClick={confirmPermanentDelete}
-                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium"
+                className="px-4 py-2 border border-red-600 bg-white text-red-600 rounded-lg hover:bg-red-50 font-medium"
               >
                 Delete permanently
               </button>

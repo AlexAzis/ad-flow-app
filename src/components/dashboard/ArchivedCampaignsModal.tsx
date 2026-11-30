@@ -238,7 +238,7 @@ export default function ArchivedCampaignsModal({
                   <button
                     onClick={handleDeleteArchive}
                     disabled={isDeleting}
-                    className="px-3 py-1.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 disabled:opacity-50 flex items-center gap-2"
+                    className="px-3 py-1.5 border border-red-600 bg-white text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 disabled:opacity-50 flex items-center gap-2"
                   >
                     <Trash2 size={14} />
                     {isDeleting ? 'Deleting…' : 'Delete'}

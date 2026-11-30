@@ -922,9 +922,9 @@ export default function SimpleScheduleView({
   return (
     <div className="flex flex-col h-full min-w-0 w-full">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-4 py-3 flex-shrink-0">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <div className="flex-1 flex items-center gap-4 min-w-0">
+      <div className="bg-white border-b border-gray-200 px-3 py-3 flex-shrink-0">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
+          <div className="flex-1 flex items-center gap-2.5 min-w-0">
             {onBack && (
               <button
                 onClick={onBack}
@@ -934,7 +934,7 @@ export default function SimpleScheduleView({
                 <ArrowLeft size={20} className="text-gray-600" />
               </button>
             )}
-            <div className="flex flex-col items-center min-w-0 max-w-[150px]">
+            <div className="flex flex-col items-center min-w-0 max-w-[120px]">
               <span className="hidden sm:inline-flex text-[10px] font-medium text-white bg-gray-900 px-2 py-0.5 rounded-full items-center gap-1 flex-shrink-0">
                 <ShieldCheck size={10} />
                 {roleLabel[role]}
@@ -961,7 +961,7 @@ export default function SimpleScheduleView({
             >
               <Users size={16} />
             </button>
-            <div className="flex flex-col items-center gap-0.5 ml-4">
+            <div className="flex flex-col items-center gap-0.5 ml-2">
               <div className="flex items-center justify-center gap-1.5">
                 <span className="h-px w-4 bg-gray-300" />
                 <span className="text-[10px] leading-none font-semibold text-gray-500 tracking-wider uppercase whitespace-nowrap tabular-nums">
@@ -1008,7 +1008,7 @@ export default function SimpleScheduleView({
                 </button>
                 <button
                   onClick={() => setZoom(1)}
-                  className={`px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center hidden ${sidebarCollapsed ? 'min-[1000px]:block' : 'min-[1180px]:block'}`}
+                  className={`px-2 h-9 text-sm text-gray-700 hover:bg-gray-100 w-14 text-center hidden ${sidebarCollapsed ? 'min-[950px]:block' : 'min-[1130px]:block'}`}
                   title="Reset zoom"
                 >
                   {Math.round(zoom * 100)}%
@@ -1026,13 +1026,13 @@ export default function SimpleScheduleView({
           </div>
 
           {scheduleLogoUrl && (
-            <div className="flex-shrink-0 flex items-center justify-center px-4">
+            <div className="flex-shrink-0 flex items-center justify-center px-2">
               <img
                 src={scheduleLogoUrl}
                 alt={scheduleName}
                 className={`max-h-[clamp(40px,6vw,72px)] w-auto object-contain ${sidebarCollapsed
-                  ? 'max-w-[min(240px,calc(100vw-1030px))]'
-                  : 'max-w-[min(240px,calc(100vw-1220px))]'}`}
+                  ? 'max-w-[min(240px,calc(100vw-965px))]'
+                  : 'max-w-[min(240px,calc(100vw-1150px))]'}`}
               />
             </div>
           )}
@@ -1047,11 +1047,11 @@ export default function SimpleScheduleView({
                 <button
                   onClick={() => setIsExportMenuOpen(open => !open)}
                   disabled={isExporting}
-                  className={`px-2.5 h-9 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 disabled:opacity-60 ${sidebarCollapsed ? 'min-[1000px]:px-4' : 'min-[1180px]:px-4'}`}
+                  className={`px-2.5 h-9 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center gap-2 disabled:opacity-60 ${sidebarCollapsed ? 'min-[950px]:px-3' : 'min-[1130px]:px-3'}`}
                   title="Export PDF / JPEG"
                 >
                   <Download size={16} />
-                  <span className={`hidden ${sidebarCollapsed ? 'min-[1000px]:inline' : 'min-[1180px]:inline'}`}>
+                  <span className={`hidden ${sidebarCollapsed ? 'min-[950px]:inline' : 'min-[1130px]:inline'}`}>
                     {isExporting ? 'Exporting…' : 'PDF / JPEG'}
                   </span>
                 </button>
@@ -1087,7 +1087,7 @@ export default function SimpleScheduleView({
                 <div key={mode} className="flex flex-col items-center">
                   <button
                     onClick={() => setViewMode(mode)}
-                    className={`px-3 py-1.5 rounded-md text-sm font-medium ${
+                    className={`px-2 py-1.5 rounded-md text-sm font-medium ${
                       viewMode === mode
                         ? 'bg-white text-gray-800 shadow-sm'
                         : 'text-gray-600 hover:text-gray-800'

@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Download, Plus, Minus, ArrowLeft, ShieldCheck, Users, FilterX, CalendarPlus, LayoutGrid } from 'lucide-react';
 import { Event, Campaign, Person, ViewMode } from '@/lib/types';
-import { format, addDays, addMonths, differenceInCalendarDays, startOfMonth } from 'date-fns';
+import { format, addDays, addMonths, differenceInCalendarDays, differenceInDays, startOfDay, startOfMonth } from 'date-fns';
+import { anchorDay, anchorWeek, LOOKBACK_DAYS } from '@/lib/visibleRange';
 import {
   archiveCampaign,
   campaignFromRow,
@@ -919,8 +920,13 @@ export default function SimpleScheduleView({
         }
       : null;
 
+  // Whether today falls inside the rendered window: the anchor never goes
+  // before today, so it only drops out of view after navigating ~2 weeks ahead.
+  const todayAnchor = viewMode === 'grid' || viewMode === 'summary' ? anchorWeek(currentDate) : anchorDay(currentDate);
+  const todayVisible = differenceInDays(todayAnchor, startOfDay(new Date())) <= LOOKBACK_DAYS;
+
   return (
-    <div className="flex flex-col h-full min-w-0 w-full">
+    <div className="page-enter flex flex-col h-full min-w-0 w-full">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-3 py-3 flex-shrink-0">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
@@ -979,7 +985,11 @@ export default function SimpleScheduleView({
                 </button>
                 <button
                   onClick={() => setCurrentDate(new Date())}
-                  className="px-3 h-9 text-sm text-gray-600 border border-gray-300 hover:bg-gray-100 rounded-lg font-medium flex items-center"
+                  className={`px-3 h-9 text-sm border rounded-lg font-medium flex items-center ${
+                    todayVisible
+                      ? 'text-gray-600 border-gray-300 hover:bg-gray-100'
+                      : 'text-blue-600 border-blue-600 hover:bg-blue-50'
+                  }`}
                 >
                   Today
                 </button>

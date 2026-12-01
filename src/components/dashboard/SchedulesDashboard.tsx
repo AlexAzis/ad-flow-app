@@ -100,7 +100,7 @@ export default function SchedulesDashboard({ userId, email, onOpenSchedule, onSi
       : `${scheduleCount} ${scheduleCount === 1 ? 'master schedule' : 'master schedules'} · all owned`;
 
   return (
-    <div className="h-full w-full flex bg-gray-50">
+    <div className="page-enter h-full w-full flex bg-gray-50">
       {/* Left Sidebar - hidden on narrow windows; the cards cover the same navigation */}
       <div className="hidden md:flex w-64 bg-white border-r border-gray-200 flex-col">
         {/* Logo */}

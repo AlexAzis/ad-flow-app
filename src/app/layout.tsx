@@ -7,8 +7,8 @@ import TooltipHost from "@/components/common/TooltipHost";
 const dmSans = DM_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ad Flow - Advertising Production Workflow",
-  description: "Advertising production workflow management system",
+  title: "ARGUS",
+  description: "Advertising production scheduling",
 };
 
 export default function RootLayout({

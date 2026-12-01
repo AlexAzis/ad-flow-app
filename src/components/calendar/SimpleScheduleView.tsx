@@ -934,7 +934,7 @@ export default function SimpleScheduleView({
                 <ArrowLeft size={20} className="text-gray-600" />
               </button>
             )}
-            <div className="flex flex-col items-center min-w-0 max-w-[120px]">
+            <div className="flex flex-col items-center gap-0.5 min-w-0 max-w-[120px]">
               <span className="hidden sm:inline-flex text-[10px] font-medium text-white bg-gray-900 px-2 py-0.5 rounded-full items-center gap-1 flex-shrink-0">
                 <ShieldCheck size={10} />
                 {roleLabel[role]}
